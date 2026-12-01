@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: innova-amr-simulation
+    runtime: node
+    plan: free
+    buildCommand: npm test
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: CORS_ORIGINS
+        value: "*"

@@ -1,0 +1,1243 @@
+{
+  "schemaVersion": 3,
+  "running": true,
+  "tick": 18825,
+  "robots": [
+    {
+      "id": "AMR-01",
+      "name": "Atlas",
+      "x": 380,
+      "y": 380,
+      "parkingBayId": "bay-west",
+      "heading": 0,
+      "battery": 20.899199508738583,
+      "speed": 30,
+      "status": "idle",
+      "missionId": null,
+      "route": [],
+      "routeIndex": 0,
+      "phase": null,
+      "traffic": null,
+      "replanCount": 1,
+      "homeBayId": "bay-west",
+      "sensors": {
+        "lidar": {
+          "status": "online",
+          "range": 260,
+          "detections": 2
+        },
+        "camera": {
+          "status": "online",
+          "fovDegrees": 234,
+          "detections": 1
+        },
+        "fusedAt": "2026-12-01T10:30:12.635Z",
+        "tracks": [
+          {
+            "id": "worker-1",
+            "kind": "person",
+            "label": "Worker 01",
+            "x": 377.6999999999979,
+            "y": 296,
+            "distance": 8,
+            "bearing": -92,
+            "confidence": 0.96,
+            "sources": [
+              "lidar",
+              "camera"
+            ]
+          },
+          {
+            "id": "tug-1",
+            "kind": "vehicle",
+            "label": "Forklift 01",
+            "x": 569.249999999999,
+            "y": 280,
+            "distance": 21,
+            "bearing": -28,
+            "confidence": 0.98,
+            "sources": [
+              "lidar"
+            ]
+          }
+        ]
+      },
+      "blockedTicks": 246,
+      "cargo": null,
+      "returnTarget": null,
+      "chargeTargetBattery": null,
+      "chargeQueueBayId": null,
+      "chargingStationId": null,
+      "chargeResumePhase": null
+    },
+    {
+      "id": "AMR-02",
+      "name": "Nova",
+      "x": 360,
+      "y": 280,
+      "parkingBayId": "bay-north",
+      "heading": -1.892546881191539,
+      "battery": 38.16724625805852,
+      "speed": 27,
+      "status": "idle",
+      "missionId": null,
+      "route": [
+        {
+          "x": 660,
+          "y": 220
+        },
+        {
+          "x": 620,
+          "y": 220
+        },
+        {
+          "x": 620,
+          "y": 180
+        },
+        {
+          "x": 620,
+          "y": 140
+        },
+        {
+          "x": 620,
+          "y": 100
+        },
+        {
+          "x": 620,
+          "y": 60
+        },
+        {
+          "x": 580,
+          "y": 60
+        },
+        {
+          "x": 540,
+          "y": 60
+        },
+        {
+          "x": 500,
+          "y": 60
+        },
+        {
+          "x": 460,
+          "y": 60
+        },
+        {
+          "x": 420,
+          "y": 60
+        },
+        {
+          "x": 380,
+          "y": 60
+        },
+        {
+          "x": 380,
+          "y": 100
+        },
+        {
+          "x": 380,
+          "y": 140
+        },
+        {
+          "x": 380,
+          "y": 180
+        },
+        {
+          "x": 380,
+          "y": 220
+        },
+        {
+          "x": 380,
+          "y": 260
+        },
+        {
+          "x": 380,
+          "y": 300
+        },
+        {
+          "x": 380,
+          "y": 340
+        },
+        {
+          "x": 360,
+          "y": 280
+        }
+      ],
+      "routeIndex": 20,
+      "phase": null,
+      "traffic": null,
+      "replanCount": 211,
+      "homeBayId": "bay-north",
+      "sensors": {
+        "lidar": {
+          "status": "online",
+          "range": 260,
+          "detections": 2
+        },
+        "camera": {
+          "status": "online",
+          "fovDegrees": 234,
+          "detections": 1
+        },
+        "fusedAt": "2026-12-01T10:30:12.635Z",
+        "tracks": [
+          {
+            "id": "worker-1",
+            "kind": "person",
+            "label": "Worker 01",
+            "x": 377.6999999999979,
+            "y": 296,
+            "distance": 2,
+            "bearing": 151,
+            "confidence": 0.96,
+            "sources": [
+              "lidar"
+            ]
+          },
+          {
+            "id": "tug-1",
+            "kind": "vehicle",
+            "label": "Forklift 01",
+            "x": 569.249999999999,
+            "y": 280,
+            "distance": 21,
+            "bearing": 108,
+            "confidence": 0.98,
+            "sources": [
+              "lidar",
+              "camera"
+            ]
+          }
+        ]
+      },
+      "lastReplanTick": 12142,
+      "blockedTicks": 0,
+      "cargo": null,
+      "returnTarget": null,
+      "chargeTargetBattery": null,
+      "chargeQueueBayId": null,
+      "chargingStationId": null
+    },
+    {
+      "id": "AMR-03",
+      "name": "Pico",
+      "x": 900,
+      "y": 320,
+      "parkingBayId": "bay-east",
+      "heading": 1.5707963267948966,
+      "battery": 54.20557712905111,
+      "speed": 33,
+      "status": "idle",
+      "missionId": null,
+      "route": [
+        {
+          "x": 660,
+          "y": 140
+        },
+        {
+          "x": 660,
+          "y": 180
+        },
+        {
+          "x": 660,
+          "y": 220
+        },
+        {
+          "x": 660,
+          "y": 260
+        },
+        {
+          "x": 700,
+          "y": 260
+        },
+        {
+          "x": 740,
+          "y": 260
+        },
+        {
+          "x": 780,
+          "y": 260
+        },
+        {
+          "x": 820,
+          "y": 260
+        },
+        {
+          "x": 860,
+          "y": 260
+        },
+        {
+          "x": 900,
+          "y": 260
+        },
+        {
+          "x": 900,
+          "y": 320
+        }
+      ],
+      "routeIndex": 11,
+      "phase": null,
+      "traffic": null,
+      "replanCount": 0,
+      "homeBayId": "bay-east",
+      "sensors": {
+        "lidar": {
+          "status": "online",
+          "range": 260,
+          "detections": 1
+        },
+        "camera": {
+          "status": "online",
+          "fovDegrees": 234,
+          "detections": 1
+        },
+        "fusedAt": "2026-12-01T10:30:12.635Z",
+        "tracks": [
+          {
+            "id": "worker-2",
+            "kind": "person",
+            "label": "Worker 02",
+            "x": 719.25,
+            "y": 344,
+            "distance": 18,
+            "bearing": 82,
+            "confidence": 0.94,
+            "sources": [
+              "lidar",
+              "camera"
+            ]
+          }
+        ]
+      },
+      "blockedTicks": 0,
+      "cargo": null,
+      "chargeTargetBattery": null,
+      "returnTarget": null,
+      "chargingStationId": null,
+      "chargeQueueBayId": null,
+      "chargeResumePhase": null
+    },
+    {
+      "id": "AMR-04",
+      "name": "Bolt",
+      "x": 353,
+      "y": 380,
+      "parkingBayId": "bay-south",
+      "heading": 3.141592653589793,
+      "battery": 25.37073593128806,
+      "speed": 27,
+      "status": "idle",
+      "missionId": null,
+      "route": [],
+      "routeIndex": 0,
+      "phase": null,
+      "traffic": null,
+      "replanCount": 0,
+      "homeBayId": "bay-south",
+      "sensors": {
+        "lidar": {
+          "status": "online",
+          "range": 260,
+          "detections": 2
+        },
+        "camera": {
+          "status": "online",
+          "fovDegrees": 234,
+          "detections": 1
+        },
+        "fusedAt": "2026-12-01T10:30:12.635Z",
+        "tracks": [
+          {
+            "id": "worker-1",
+            "kind": "person",
+            "label": "Worker 01",
+            "x": 377.6999999999979,
+            "y": 296,
+            "distance": 9,
+            "bearing": 106,
+            "confidence": 0.96,
+            "sources": [
+              "lidar",
+              "camera"
+            ]
+          },
+          {
+            "id": "tug-1",
+            "kind": "vehicle",
+            "label": "Forklift 01",
+            "x": 569.249999999999,
+            "y": 280,
+            "distance": 24,
+            "bearing": 155,
+            "confidence": 0.98,
+            "sources": [
+              "lidar"
+            ]
+          }
+        ]
+      },
+      "chargeTargetBattery": null,
+      "returnTarget": null,
+      "chargingStationId": null,
+      "chargeQueueBayId": null,
+      "blockedTicks": 110,
+      "chargeResumePhase": null
+    }
+  ],
+  "routeReservations": [],
+  "obstacles": [
+    {
+      "id": "worker-1",
+      "label": "Worker 01",
+      "x": 377.6999999999979,
+      "y": 296,
+      "vx": -1.1,
+      "vy": 0,
+      "radius": 25,
+      "kind": "person",
+      "confidence": 0.96
+    },
+    {
+      "id": "worker-2",
+      "label": "Worker 02",
+      "x": 719.25,
+      "y": 344,
+      "vx": 0.75,
+      "vy": 0,
+      "radius": 25,
+      "kind": "person",
+      "confidence": 0.94
+    },
+    {
+      "id": "tug-1",
+      "label": "Forklift 01",
+      "x": 569.249999999999,
+      "y": 280,
+      "vx": -0.65,
+      "vy": 0,
+      "radius": 34,
+      "kind": "vehicle",
+      "confidence": 0.98
+    }
+  ],
+  "inventory": [
+    {
+      "slotId": "A-01",
+      "sku": "BOX-101",
+      "quantity": 4,
+      "capacity": 8,
+      "reserved": 1,
+      "reservedSpace": 0
+    },
+    {
+      "slotId": "A-02",
+      "sku": "MTR-204",
+      "quantity": 2,
+      "capacity": 8,
+      "reserved": 0,
+      "reservedSpace": 0
+    },
+    {
+      "slotId": "B-01",
+      "sku": "PKG-030",
+      "quantity": 4,
+      "capacity": 8,
+      "reserved": 0,
+      "reservedSpace": 0
+    },
+    {
+      "slotId": "B-02",
+      "sku": "FST-008",
+      "quantity": 2,
+      "capacity": 8,
+      "reserved": 0,
+      "reservedSpace": 0
+    },
+    {
+      "slotId": "C-01",
+      "sku": "LBL-012",
+      "quantity": 1,
+      "capacity": 8,
+      "reserved": 0,
+      "reservedSpace": 0
+    },
+    {
+      "slotId": "C-02",
+      "sku": "BOX-101",
+      "quantity": 5,
+      "capacity": 8,
+      "reserved": 0,
+      "reservedSpace": 0
+    },
+    {
+      "slotId": "D-01",
+      "sku": "MTR-204",
+      "quantity": 2,
+      "capacity": 8,
+      "reserved": 0,
+      "reservedSpace": 0
+    },
+    {
+      "slotId": "D-02",
+      "sku": "PKG-030",
+      "quantity": 3,
+      "capacity": 8,
+      "reserved": 0,
+      "reservedSpace": 0
+    },
+    {
+      "slotId": "E-01",
+      "sku": "FST-008",
+      "quantity": 0,
+      "capacity": 8,
+      "reserved": 0,
+      "reservedSpace": 0
+    },
+    {
+      "slotId": "E-02",
+      "sku": "LBL-012",
+      "quantity": 2,
+      "capacity": 8,
+      "reserved": 0,
+      "reservedSpace": 0
+    },
+    {
+      "slotId": "F-01",
+      "sku": "BOX-101",
+      "quantity": 3,
+      "capacity": 8,
+      "reserved": 0,
+      "reservedSpace": 0
+    },
+    {
+      "slotId": "F-02",
+      "sku": "MTR-204",
+      "quantity": 4,
+      "capacity": 8,
+      "reserved": 0,
+      "reservedSpace": 0
+    }
+  ],
+  "missions": [
+    {
+      "id": "JOB-019",
+      "type": "transfer",
+      "typeLabel": "Storage transfer",
+      "origin": "A-01",
+      "originName": "Rack A / A-01",
+      "destination": "C-02",
+      "destinationName": "Rack C / C-02",
+      "sku": "BOX-101",
+      "itemName": "Carton · Box 101",
+      "quantity": 1,
+      "priority": 3,
+      "priorityLabel": "High",
+      "status": "completed",
+      "robotId": "AMR-02",
+      "pickedUp": true,
+      "reservationsReleased": true,
+      "createdAt": "2026-12-01T08:37:26.085Z",
+      "startedAt": "2026-12-01T08:37:26.095Z",
+      "estimatedBatteryUse": 18.8,
+      "completedAt": "2026-12-01T08:38:07.347Z"
+    },
+    {
+      "id": "JOB-018",
+      "type": "replenish",
+      "typeLabel": "Line replenishment",
+      "origin": "A-01",
+      "originName": "Rack A / A-01",
+      "destination": "assembly",
+      "destinationName": "Assembly",
+      "sku": "BOX-101",
+      "itemName": "Carton · Box 101",
+      "quantity": 1,
+      "priority": 2,
+      "priorityLabel": "Normal",
+      "status": "queued",
+      "robotId": null,
+      "pickedUp": false,
+      "reservationsReleased": false,
+      "createdAt": "2026-12-01T08:37:04.285Z"
+    },
+    {
+      "id": "JOB-017",
+      "type": "putaway",
+      "typeLabel": "Putaway",
+      "origin": "inbound",
+      "originName": "Receiving dock",
+      "destination": "A-01",
+      "destinationName": "Rack A / A-01",
+      "sku": "BOX-101",
+      "itemName": "Carton · Box 101",
+      "quantity": 1,
+      "priority": 2,
+      "priorityLabel": "Normal",
+      "status": "completed",
+      "robotId": "AMR-02",
+      "pickedUp": true,
+      "reservationsReleased": true,
+      "createdAt": "2026-12-01T08:35:35.486Z",
+      "startedAt": "2026-12-01T08:35:35.500Z",
+      "estimatedBatteryUse": 23.1,
+      "completedAt": "2026-12-01T08:36:21.629Z"
+    },
+    {
+      "id": "JOB-016",
+      "type": "dispatch",
+      "typeLabel": "Outbound dispatch",
+      "origin": "A-02",
+      "originName": "Rack A / A-02",
+      "destination": "outbound",
+      "destinationName": "Shipping dock",
+      "sku": "MTR-204",
+      "itemName": "Motor assembly · Kit 204",
+      "quantity": 1,
+      "priority": 3,
+      "priorityLabel": "High",
+      "status": "completed",
+      "robotId": "AMR-02",
+      "pickedUp": true,
+      "reservationsReleased": true,
+      "createdAt": "2026-12-01T08:22:08.340Z",
+      "startedAt": "2026-12-01T08:22:08.357Z",
+      "estimatedBatteryUse": 24.9,
+      "completedAt": "2026-12-01T08:25:25.999Z"
+    },
+    {
+      "id": "JOB-015",
+      "type": "putaway",
+      "typeLabel": "Putaway",
+      "origin": "inbound",
+      "originName": "Receiving dock",
+      "destination": "C-01",
+      "destinationName": "Rack C / C-01",
+      "sku": "LBL-012",
+      "itemName": "Label rolls",
+      "quantity": 1,
+      "priority": 3,
+      "priorityLabel": "High",
+      "status": "completed",
+      "robotId": "AMR-03",
+      "pickedUp": true,
+      "reservationsReleased": true,
+      "createdAt": "2026-12-01T08:19:49.050Z",
+      "startedAt": "2026-12-01T08:20:19.073Z",
+      "estimatedBatteryUse": 32.1,
+      "completedAt": "2026-12-01T08:21:43.522Z"
+    },
+    {
+      "id": "JOB-014",
+      "type": "putaway",
+      "typeLabel": "Putaway",
+      "origin": "inbound",
+      "originName": "Receiving dock",
+      "destination": "A-01",
+      "destinationName": "Rack A / A-01",
+      "sku": "BOX-101",
+      "itemName": "Carton · Box 101",
+      "quantity": 1,
+      "priority": 2,
+      "priorityLabel": "Normal",
+      "status": "completed",
+      "robotId": "AMR-02",
+      "pickedUp": true,
+      "reservationsReleased": true,
+      "createdAt": "2026-12-01T07:54:23.866Z",
+      "startedAt": "2026-12-01T08:16:28.304Z",
+      "estimatedBatteryUse": 23.1,
+      "completedAt": "2026-12-01T08:17:28.008Z"
+    },
+    {
+      "id": "JOB-013",
+      "type": "replenish",
+      "typeLabel": "Line replenishment",
+      "origin": "A-01",
+      "originName": "Rack A / A-01",
+      "destination": "assembly",
+      "destinationName": "Assembly",
+      "sku": "BOX-101",
+      "itemName": "Carton · Box 101",
+      "quantity": 1,
+      "priority": 3,
+      "priorityLabel": "High",
+      "status": "completed",
+      "robotId": "AMR-02",
+      "pickedUp": true,
+      "reservationsReleased": true,
+      "createdAt": "2026-12-01T07:52:03.382Z",
+      "startedAt": "2026-12-01T08:16:02.114Z",
+      "estimatedBatteryUse": 13.8,
+      "completedAt": "2026-12-01T08:16:24.285Z"
+    },
+    {
+      "id": "JOB-012",
+      "type": "putaway",
+      "typeLabel": "Putaway",
+      "origin": "inbound",
+      "originName": "Receiving dock",
+      "destination": "A-01",
+      "destinationName": "Rack A / A-01",
+      "sku": "BOX-101",
+      "itemName": "Carton · Box 101",
+      "quantity": 1,
+      "priority": 2,
+      "priorityLabel": "Normal",
+      "status": "cancelled",
+      "robotId": null,
+      "pickedUp": false,
+      "reservationsReleased": true,
+      "createdAt": "2026-12-01T07:50:58.463Z"
+    },
+    {
+      "id": "JOB-011",
+      "type": "putaway",
+      "typeLabel": "Putaway",
+      "origin": "inbound",
+      "originName": "Receiving dock",
+      "destination": "A-01",
+      "destinationName": "Rack A / A-01",
+      "sku": "BOX-101",
+      "itemName": "Carton · Box 101",
+      "quantity": 1,
+      "priority": 2,
+      "priorityLabel": "Normal",
+      "status": "cancelled",
+      "robotId": null,
+      "pickedUp": false,
+      "reservationsReleased": true,
+      "createdAt": "2026-11-16T11:04:22.953Z"
+    },
+    {
+      "id": "JOB-010",
+      "type": "putaway",
+      "typeLabel": "Putaway",
+      "origin": "inbound",
+      "originName": "Receiving dock",
+      "destination": "A-01",
+      "destinationName": "Rack A / A-01",
+      "sku": "BOX-101",
+      "itemName": "Carton · Box 101",
+      "quantity": 1,
+      "priority": 2,
+      "priorityLabel": "Normal",
+      "status": "cancelled",
+      "robotId": null,
+      "pickedUp": false,
+      "reservationsReleased": true,
+      "createdAt": "2026-11-16T10:49:23.932Z"
+    },
+    {
+      "id": "JOB-009",
+      "type": "putaway",
+      "typeLabel": "Putaway",
+      "origin": "inbound",
+      "originName": "Receiving dock",
+      "destination": "A-01",
+      "destinationName": "Rack A / A-01",
+      "sku": "BOX-101",
+      "itemName": "Carton · Box 101",
+      "quantity": 1,
+      "priority": 2,
+      "priorityLabel": "Normal",
+      "status": "cancelled",
+      "robotId": null,
+      "pickedUp": false,
+      "reservationsReleased": true,
+      "createdAt": "2026-11-16T10:48:35.234Z"
+    },
+    {
+      "id": "JOB-008",
+      "type": "putaway",
+      "typeLabel": "Putaway",
+      "origin": "inbound",
+      "originName": "Receiving dock",
+      "destination": "A-01",
+      "destinationName": "Rack A / A-01",
+      "sku": "BOX-101",
+      "itemName": "Carton · Box 101",
+      "quantity": 1,
+      "priority": 2,
+      "priorityLabel": "Normal",
+      "status": "completed",
+      "robotId": "AMR-01",
+      "pickedUp": true,
+      "reservationsReleased": true,
+      "createdAt": "2026-11-16T10:47:57.698Z",
+      "startedAt": "2026-11-16T11:01:45.957Z",
+      "estimatedBatteryUse": 20.6,
+      "completedAt": "2026-11-16T11:02:17.106Z"
+    },
+    {
+      "id": "JOB-007",
+      "type": "dispatch",
+      "typeLabel": "Outbound dispatch",
+      "origin": "A-01",
+      "originName": "Rack A / A-01",
+      "destination": "outbound",
+      "destinationName": "Shipping dock",
+      "sku": "BOX-101",
+      "itemName": "Carton · Box 101",
+      "quantity": 1,
+      "priority": 3,
+      "priorityLabel": "High",
+      "status": "cancelled",
+      "robotId": null,
+      "pickedUp": false,
+      "reservationsReleased": true,
+      "createdAt": "2026-11-16T10:40:09.789Z"
+    },
+    {
+      "id": "JOB-006",
+      "type": "replenish",
+      "typeLabel": "Line replenishment",
+      "origin": "A-01",
+      "originName": "Rack A / A-01",
+      "destination": "assembly",
+      "destinationName": "Assembly",
+      "sku": "BOX-101",
+      "itemName": "Carton · Box 101",
+      "quantity": 1,
+      "priority": 3,
+      "priorityLabel": "High",
+      "status": "completed",
+      "robotId": "AMR-01",
+      "pickedUp": true,
+      "reservationsReleased": true,
+      "createdAt": "2026-11-16T10:37:58.960Z",
+      "startedAt": "2026-11-16T10:57:10.009Z",
+      "estimatedBatteryUse": 31.7,
+      "completedAt": "2026-11-16T11:01:30.834Z"
+    },
+    {
+      "id": "JOB-005",
+      "type": "putaway",
+      "typeLabel": "Putaway",
+      "origin": "inbound",
+      "originName": "Receiving dock",
+      "destination": "A-01",
+      "destinationName": "Rack A / A-01",
+      "sku": "BOX-101",
+      "itemName": "Carton · Box 101",
+      "quantity": 1,
+      "priority": 2,
+      "priorityLabel": "Normal",
+      "status": "cancelled",
+      "robotId": null,
+      "pickedUp": false,
+      "reservationsReleased": true,
+      "createdAt": "2026-11-16T10:36:16.842Z"
+    },
+    {
+      "id": "JOB-004",
+      "type": "putaway",
+      "typeLabel": "Putaway",
+      "origin": "inbound",
+      "originName": "Receiving dock",
+      "destination": "A-01",
+      "destinationName": "Rack A / A-01",
+      "sku": "BOX-101",
+      "itemName": "Carton · Box 101",
+      "quantity": 1,
+      "priority": 2,
+      "priorityLabel": "Normal",
+      "status": "completed",
+      "robotId": "AMR-02",
+      "pickedUp": true,
+      "reservationsReleased": true,
+      "createdAt": "2026-11-16T09:22:52.345Z",
+      "startedAt": "2026-11-16T09:22:52.372Z",
+      "estimatedBatteryUse": 23.1,
+      "completedAt": "2026-11-16T09:23:38.076Z"
+    },
+    {
+      "id": "JOB-003",
+      "type": "putaway",
+      "typeLabel": "Putaway",
+      "origin": "inbound",
+      "originName": "Receiving dock",
+      "destination": "A-01",
+      "destinationName": "Rack A / A-01",
+      "sku": "BOX-101",
+      "itemName": "Carton · Box 101",
+      "quantity": 1,
+      "priority": 3,
+      "priorityLabel": "High",
+      "status": "completed",
+      "robotId": "AMR-02",
+      "pickedUp": true,
+      "reservationsReleased": true,
+      "createdAt": "2026-11-16T08:26:53.321Z",
+      "startedAt": "2026-11-16T08:26:53.326Z",
+      "estimatedBatteryUse": 26.2,
+      "completedAt": "2026-11-16T08:28:59.539Z"
+    },
+    {
+      "id": "JOB-002",
+      "type": "putaway",
+      "typeLabel": "Putaway",
+      "origin": "inbound",
+      "originName": "Receiving dock",
+      "destination": "A-01",
+      "destinationName": "Rack A / A-01",
+      "sku": "BOX-101",
+      "itemName": "Carton · Box 101",
+      "quantity": 1,
+      "priority": 3,
+      "priorityLabel": "High",
+      "status": "completed",
+      "robotId": "AMR-01",
+      "pickedUp": true,
+      "reservationsReleased": true,
+      "createdAt": "2026-11-16T08:26:39.743Z",
+      "startedAt": "2026-11-16T08:26:39.758Z",
+      "estimatedBatteryUse": 21.3,
+      "completedAt": "2026-11-16T08:27:11.943Z"
+    },
+    {
+      "id": "JOB-001",
+      "type": "putaway",
+      "typeLabel": "Putaway",
+      "origin": "inbound",
+      "originName": "Receiving dock",
+      "destination": "A-01",
+      "destinationName": "Rack A / A-01",
+      "sku": "BOX-101",
+      "itemName": "Carton · Box 101",
+      "quantity": 1,
+      "priority": 2,
+      "priorityLabel": "Normal",
+      "status": "completed",
+      "robotId": "AMR-01",
+      "pickedUp": true,
+      "reservationsReleased": true,
+      "createdAt": "2026-11-16T08:00:52.837Z",
+      "startedAt": "2026-11-16T08:00:52.844Z",
+      "estimatedBatteryUse": 21.9,
+      "completedAt": "2026-11-16T08:01:24.257Z"
+    }
+  ],
+  "events": [
+    {
+      "id": "evt-1796114327661-f38c",
+      "time": "2026-12-01T08:38:47.661Z",
+      "level": "info",
+      "message": "Nova parked at available bay North pullout.",
+      "robotId": "AMR-02"
+    },
+    {
+      "id": "evt-1796114288354-7295",
+      "time": "2026-12-01T08:38:08.354Z",
+      "level": "warning",
+      "message": "Nova predicted Worker 02 ahead and chose the shortest clear detour.",
+      "robotId": "AMR-02",
+      "obstacleId": "worker-2"
+    },
+    {
+      "id": "evt-1796114287347-fbbb",
+      "time": "2026-12-01T08:38:07.347Z",
+      "level": "success",
+      "message": "Nova delivered 1 × Carton · Box 101 to Rack C / C-02.",
+      "robotId": "AMR-02",
+      "missionId": "JOB-019"
+    },
+    {
+      "id": "evt-1796114259135-6304",
+      "time": "2026-12-01T08:37:39.135Z",
+      "level": "info",
+      "message": "Nova loaded Carton · Box 101; routing to Rack C / C-02.",
+      "robotId": "AMR-02",
+      "missionId": "JOB-019"
+    },
+    {
+      "id": "evt-1796114259134-1c5c",
+      "time": "2026-12-01T08:37:39.134Z",
+      "level": "success",
+      "message": "Nova picked up 1 × Carton · Box 101 at Rack A / A-01.",
+      "robotId": "AMR-02",
+      "missionId": "JOB-019"
+    },
+    {
+      "id": "evt-1796114246095-dbf8",
+      "time": "2026-12-01T08:37:26.095Z",
+      "level": "info",
+      "message": "Nova assigned JOB-019 (High); planned energy 18.8%.",
+      "robotId": "AMR-02",
+      "missionId": "JOB-019"
+    },
+    {
+      "id": "evt-1796114189676-40dd",
+      "time": "2026-12-01T08:36:29.676Z",
+      "level": "info",
+      "message": "Nova parked at available bay North pullout.",
+      "robotId": "AMR-02"
+    },
+    {
+      "id": "evt-1796114181629-3766",
+      "time": "2026-12-01T08:36:21.629Z",
+      "level": "success",
+      "message": "Nova delivered 1 × Carton · Box 101 to Rack A / A-01.",
+      "robotId": "AMR-02",
+      "missionId": "JOB-017"
+    },
+    {
+      "id": "evt-1796114160477-ec94",
+      "time": "2026-12-01T08:36:00.477Z",
+      "level": "info",
+      "message": "Nova loaded Carton · Box 101; routing to Rack A / A-01.",
+      "robotId": "AMR-02",
+      "missionId": "JOB-017"
+    },
+    {
+      "id": "evt-1796114160477-1a35",
+      "time": "2026-12-01T08:36:00.477Z",
+      "level": "success",
+      "message": "Nova picked up 1 × Carton · Box 101 at Receiving dock.",
+      "robotId": "AMR-02",
+      "missionId": "JOB-017"
+    },
+    {
+      "id": "evt-1796114135500-e37a",
+      "time": "2026-12-01T08:35:35.500Z",
+      "level": "info",
+      "message": "Nova assigned JOB-017 (Normal); planned energy 23.1%.",
+      "robotId": "AMR-02",
+      "missionId": "JOB-017"
+    },
+    {
+      "id": "evt-1796114006383-2659",
+      "time": "2026-12-01T08:33:26.384Z",
+      "level": "info",
+      "message": "Nova parked at available bay North pullout.",
+      "robotId": "AMR-02"
+    },
+    {
+      "id": "evt-1796113979160-1fb9",
+      "time": "2026-12-01T08:32:59.160Z",
+      "level": "success",
+      "message": "Nova finished charging and is available.",
+      "robotId": "AMR-02"
+    },
+    {
+      "id": "evt-1796113944898-1de4",
+      "time": "2026-12-01T08:32:24.898Z",
+      "level": "info",
+      "message": "Nova docked at West charge station and started charging.",
+      "robotId": "AMR-02"
+    },
+    {
+      "id": "evt-1796113917699-6261",
+      "time": "2026-12-01T08:31:57.699Z",
+      "level": "warning",
+      "message": "Nova has been routed to the nearest available charge station.",
+      "robotId": "AMR-02"
+    },
+    {
+      "id": "evt-1796113916694-2c2e",
+      "time": "2026-12-01T08:31:56.694Z",
+      "level": "info",
+      "message": "Nova parked at available bay North pullout.",
+      "robotId": "AMR-02"
+    },
+    {
+      "id": "evt-1796113909649-0f67",
+      "time": "2026-12-01T08:31:49.649Z",
+      "level": "warning",
+      "message": "Nova predicted Worker 01 ahead and chose the shortest clear detour.",
+      "robotId": "AMR-02",
+      "obstacleId": "worker-1"
+    },
+    {
+      "id": "evt-1796113906641-32b8",
+      "time": "2026-12-01T08:31:46.641Z",
+      "level": "warning",
+      "message": "Nova predicted Worker 01 ahead and chose the shortest clear detour.",
+      "robotId": "AMR-02",
+      "obstacleId": "worker-1"
+    },
+    {
+      "id": "evt-1796113903624-6e7d",
+      "time": "2026-12-01T08:31:43.624Z",
+      "level": "warning",
+      "message": "Nova predicted Forklift 01 ahead and chose the shortest clear detour.",
+      "robotId": "AMR-02",
+      "obstacleId": "tug-1"
+    },
+    {
+      "id": "evt-1796113900606-5767",
+      "time": "2026-12-01T08:31:40.606Z",
+      "level": "warning",
+      "message": "Nova predicted Forklift 01 ahead and chose the shortest clear detour.",
+      "robotId": "AMR-02",
+      "obstacleId": "tug-1"
+    },
+    {
+      "id": "evt-1796113897583-f5d2",
+      "time": "2026-12-01T08:31:37.583Z",
+      "level": "warning",
+      "message": "Nova predicted Forklift 01 ahead and chose the shortest clear detour.",
+      "robotId": "AMR-02",
+      "obstacleId": "tug-1"
+    },
+    {
+      "id": "evt-1796113894557-311f",
+      "time": "2026-12-01T08:31:34.557Z",
+      "level": "warning",
+      "message": "Nova predicted Forklift 01 ahead and chose the shortest clear detour.",
+      "robotId": "AMR-02",
+      "obstacleId": "tug-1"
+    },
+    {
+      "id": "evt-1796113891529-bd90",
+      "time": "2026-12-01T08:31:31.529Z",
+      "level": "warning",
+      "message": "Nova predicted Worker 02 ahead and chose the shortest clear detour.",
+      "robotId": "AMR-02",
+      "obstacleId": "worker-2"
+    },
+    {
+      "id": "evt-1796113888521-e3c8",
+      "time": "2026-12-01T08:31:28.521Z",
+      "level": "warning",
+      "message": "Nova predicted Worker 02 ahead and chose the shortest clear detour.",
+      "robotId": "AMR-02",
+      "obstacleId": "worker-2"
+    },
+    {
+      "id": "evt-1796113885502-4aa8",
+      "time": "2026-12-01T08:31:25.502Z",
+      "level": "warning",
+      "message": "Nova predicted Worker 02 ahead and chose the shortest clear detour.",
+      "robotId": "AMR-02",
+      "obstacleId": "worker-2"
+    },
+    {
+      "id": "evt-1796113882477-2ea5",
+      "time": "2026-12-01T08:31:22.477Z",
+      "level": "warning",
+      "message": "Nova predicted Worker 02 ahead and chose the shortest clear detour.",
+      "robotId": "AMR-02",
+      "obstacleId": "worker-2"
+    },
+    {
+      "id": "evt-1796113880476-fca4",
+      "time": "2026-12-01T08:31:20.476Z",
+      "level": "warning",
+      "message": "Nova found a clear route around Worker 02.",
+      "robotId": "AMR-02",
+      "blockerId": "worker-2"
+    },
+    {
+      "id": "evt-1796113879474-5da8",
+      "time": "2026-12-01T08:31:19.474Z",
+      "level": "warning",
+      "message": "Nova predicted Worker 02 ahead and chose the shortest clear detour.",
+      "robotId": "AMR-02",
+      "obstacleId": "worker-2"
+    },
+    {
+      "id": "evt-1796113876461-76ad",
+      "time": "2026-12-01T08:31:16.461Z",
+      "level": "warning",
+      "message": "Nova predicted Worker 02 ahead and chose the shortest clear detour.",
+      "robotId": "AMR-02",
+      "obstacleId": "worker-2"
+    },
+    {
+      "id": "evt-1796113873434-0dc0",
+      "time": "2026-12-01T08:31:13.434Z",
+      "level": "warning",
+      "message": "Nova predicted Worker 02 ahead and chose the shortest clear detour.",
+      "robotId": "AMR-02",
+      "obstacleId": "worker-2"
+    },
+    {
+      "id": "evt-1796113870413-cee1",
+      "time": "2026-12-01T08:31:10.413Z",
+      "level": "warning",
+      "message": "Nova predicted Worker 02 ahead and chose the shortest clear detour.",
+      "robotId": "AMR-02",
+      "obstacleId": "worker-2"
+    },
+    {
+      "id": "evt-1796113867390-1dd5",
+      "time": "2026-12-01T08:31:07.390Z",
+      "level": "warning",
+      "message": "Nova predicted Worker 02 ahead and chose the shortest clear detour.",
+      "robotId": "AMR-02",
+      "obstacleId": "worker-2"
+    },
+    {
+      "id": "evt-1796113864371-eb05",
+      "time": "2026-12-01T08:31:04.371Z",
+      "level": "warning",
+      "message": "Nova predicted Worker 02 ahead and chose the shortest clear detour.",
+      "robotId": "AMR-02",
+      "obstacleId": "worker-2"
+    },
+    {
+      "id": "evt-1796113861344-f31c",
+      "time": "2026-12-01T08:31:01.344Z",
+      "level": "warning",
+      "message": "Nova predicted Worker 02 ahead and chose the shortest clear detour.",
+      "robotId": "AMR-02",
+      "obstacleId": "worker-2"
+    },
+    {
+      "id": "evt-1796113858322-1e65",
+      "time": "2026-12-01T08:30:58.322Z",
+      "level": "warning",
+      "message": "Nova predicted Worker 02 ahead and chose the shortest clear detour.",
+      "robotId": "AMR-02",
+      "obstacleId": "worker-2"
+    },
+    {
+      "id": "evt-1796113855292-9fdc",
+      "time": "2026-12-01T08:30:55.292Z",
+      "level": "warning",
+      "message": "Nova predicted Worker 02 ahead and chose the shortest clear detour.",
+      "robotId": "AMR-02",
+      "obstacleId": "worker-2"
+    },
+    {
+      "id": "evt-1796113852257-f535",
+      "time": "2026-12-01T08:30:52.257Z",
+      "level": "warning",
+      "message": "Nova predicted Worker 02 ahead and chose the shortest clear detour.",
+      "robotId": "AMR-02",
+      "obstacleId": "worker-2"
+    },
+    {
+      "id": "evt-1796113849232-b986",
+      "time": "2026-12-01T08:30:49.232Z",
+      "level": "warning",
+      "message": "Nova predicted Worker 02 ahead and chose the shortest clear detour.",
+      "robotId": "AMR-02",
+      "obstacleId": "worker-2"
+    },
+    {
+      "id": "evt-1796113846198-bb50",
+      "time": "2026-12-01T08:30:46.198Z",
+      "level": "warning",
+      "message": "Nova predicted Worker 02 ahead and chose the shortest clear detour.",
+      "robotId": "AMR-02",
+      "obstacleId": "worker-2"
+    },
+    {
+      "id": "evt-1796113843172-cbde",
+      "time": "2026-12-01T08:30:43.172Z",
+      "level": "warning",
+      "message": "Nova predicted Worker 02 ahead and chose the shortest clear detour.",
+      "robotId": "AMR-02",
+      "obstacleId": "worker-2"
+    }
+  ],
+  "nextMissionNumber": 20,
+  "nextObstacleNumber": 3,
+  "metrics": {
+    "completedToday": 12,
+    "totalReplans": 212,
+    "yieldCount": 9,
+    "deadlockRecoveries": 20
+  }
+}

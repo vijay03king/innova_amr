@@ -1,0 +1,845 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101514" />
+    <meta
+      name="description"
+      content="AMR warehouse simulation and autonomous fleet operations"
+    />
+    <title>Innova AMR | Fleet Operations</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/config.js" defer></script>
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a
+          class="brand"
+          href="#overview"
+          data-page="overview"
+          aria-label="Innova AMR home"
+        >
+          <span class="brand-mark">i<span>+</span></span>
+          <span class="brand-name">innova<span>robotics</span></span>
+        </a>
+        <div class="workspace-label">WORKSPACE</div>
+        <div class="site-selector">
+          <span class="site-icon">⌂</span>
+          <span
+            ><strong>North Hub</strong><small>Warehouse · Site 01</small></span
+          >
+          <span class="chevron">⌄</span>
+        </div>
+        <div class="nav-label">FLEET OPERATIONS</div>
+        <nav class="nav-links">
+          <a class="nav-link active" href="#overview" data-page="overview"
+            ><span class="nav-icon">▦</span>Overview</a
+          >
+          <a class="nav-link" href="#live-map" data-page="live-map"
+            ><span class="nav-icon">⌖</span>Warehouse simulation<span
+              class="nav-count live-nav"
+              >LIVE</span
+            ></a
+          >
+          <a class="nav-link" href="#missions" data-page="missions"
+            ><span class="nav-icon">⇄</span>Mission control<span
+              class="nav-count"
+              id="nav-mission-count"
+              >00</span
+            ></a
+          >
+          <a class="nav-link" href="#fleet" data-page="fleet"
+            ><span class="nav-icon">◈</span>Robot fleet<span
+              class="nav-count"
+              id="nav-robot-count"
+              >04</span
+            ></a
+          >
+          <a class="nav-link" href="#analytics" data-page="analytics"
+            ><span class="nav-icon">⌁</span>Analytics</a
+          >
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="sidebar-status">
+            <span class="live-dot"></span
+            ><span
+              ><strong>Simulation online</strong
+              ><small>Virtual sensors active</small></span
+            >
+          </div>
+          <div class="user-profile">
+            <div class="avatar">JD</div>
+            <span
+              ><strong>Jordan Davis</strong><small>Fleet operator</small></span
+            >
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumbs">
+            North Hub <span>/</span>
+            <strong id="breadcrumb-current">Operations overview</strong>
+          </div>
+          <div class="topbar-right">
+            <div class="connection">
+              <span class="live-dot" id="connection-dot"></span
+              ><span id="connection-label">Connecting</span>
+            </div>
+            <span class="topbar-divider"></span>
+            <span class="clock" id="clock">--:--:--</span>
+            <span class="avatar top-avatar">JD</span>
+          </div>
+        </header>
+        <div class="mobile-page-select">
+          <label for="mobile-nav">Workspace</label>
+          <select id="mobile-nav">
+            <option value="overview">Overview</option>
+            <option value="live-map">Warehouse simulation</option>
+            <option value="missions">Mission control</option>
+            <option value="fleet">Robot fleet</option>
+            <option value="analytics">Analytics</option>
+          </select>
+        </div>
+
+        <div class="page-content">
+          <section class="view-page" id="page-overview">
+            <div class="page-heading">
+              <div>
+                <div class="eyebrow">
+                  <span class="live-dot"></span> NORTH HUB · LIVE OPERATIONS
+                </div>
+                <h1>Fleet overview</h1>
+                <p>
+                  Warehouse activity, delivery performance, and robot health at
+                  a glance.
+                </p>
+              </div>
+              <div class="heading-actions">
+                <button
+                  class="button button-quiet"
+                  id="pause-simulation"
+                  type="button"
+                >
+                  <span id="pause-icon">Ⅱ</span
+                  ><span id="pause-label">Pause simulation</span>
+                </button>
+                <button
+                  class="button button-primary"
+                  data-create-mission
+                  type="button"
+                >
+                  <span class="plus">＋</span> Create mission
+                </button>
+              </div>
+            </div>
+
+            <section class="metric-grid" aria-label="Fleet metrics">
+              <article class="metric-card">
+                <div class="metric-top">
+                  <span class="metric-icon green">◈</span
+                  ><span class="metric-trend">LIVE</span>
+                </div>
+                <div class="metric-value" id="metric-active">--</div>
+                <div class="metric-label">Robots on the move</div>
+                <div class="metric-caption" id="metric-available">
+                  -- ready for work
+                </div>
+              </article>
+              <article class="metric-card">
+                <div class="metric-top">
+                  <span class="metric-icon blue">⇄</span
+                  ><span class="metric-trend neutral">DISPATCH</span>
+                </div>
+                <div class="metric-value" id="metric-missions">--</div>
+                <div class="metric-label">Open missions</div>
+                <div class="metric-caption" id="metric-queued">
+                  -- waiting in queue
+                </div>
+              </article>
+              <article class="metric-card">
+                <div class="metric-top">
+                  <span class="metric-icon amber">✓</span
+                  ><span class="metric-trend">TODAY</span>
+                </div>
+                <div class="metric-value" id="metric-completed">--</div>
+                <div class="metric-label">Deliveries completed</div>
+                <div class="metric-caption" id="metric-yields">
+                  0 traffic yields · 0 recoveries
+                </div>
+              </article>
+              <article class="metric-card">
+                <div class="metric-top">
+                  <span class="metric-icon violet">ϟ</span
+                  ><span class="metric-trend neutral">FLEET AVG</span>
+                </div>
+                <div class="metric-value" id="metric-battery">--</div>
+                <div class="metric-label">Battery level</div>
+                <div class="metric-caption" id="metric-charging">
+                  -- charging
+                </div>
+              </article>
+            </section>
+
+            <section class="dashboard-grid">
+              <article class="panel overview-map-panel">
+                <div class="panel-heading">
+                  <div>
+                    <div class="panel-title">
+                      Warehouse activity
+                      <span class="live-badge"><i></i> LIVE</span>
+                    </div>
+                    <div class="panel-subtitle">
+                      Robots, active routes, storage racks, and moving obstacles
+                    </div>
+                  </div>
+                  <button class="text-link-button" data-page="live-map">
+                    Open simulation <span>↗</span>
+                  </button>
+                </div>
+                <div class="overview-map-wrap">
+                  <svg
+                    id="overview-map"
+                    viewBox="0 0 1000 640"
+                    role="img"
+                    aria-label="Top-down warehouse overview"
+                  >
+                    <defs>
+                      <pattern
+                        id="overview-grid"
+                        width="40"
+                        height="40"
+                        patternUnits="userSpaceOnUse"
+                      >
+                        <path
+                          d="M 40 0 L 0 0 0 40"
+                          fill="none"
+                          stroke="#293732"
+                          stroke-width="1"
+                        />
+                      </pattern>
+                    </defs>
+                    <rect width="1000" height="640" fill="#121b19" />
+                    <rect
+                      width="1000"
+                      height="640"
+                      fill="url(#overview-grid)"
+                    />
+                    <g id="overview-static"></g>
+                    <g id="overview-live"></g>
+                  </svg>
+                </div>
+                <div class="map-legend">
+                  <span><i class="legend-robot"></i> AMR</span
+                  ><span><i class="legend-route"></i> Planned route</span
+                  ><span><i class="legend-person">●</i> Worker</span
+                  ><span><i class="legend-vehicle">◆</i> Forklift</span
+                  ><span class="map-legend-right"
+                    ><i class="live-dot"></i> Shared world model</span
+                  >
+                </div>
+              </article>
+              <div class="overview-rail">
+                <article class="panel">
+                  <div class="panel-heading">
+                    <div>
+                      <div class="panel-title">
+                        Mission queue
+                        <span class="count-pill" id="queue-count">0</span>
+                      </div>
+                      <div class="panel-subtitle">
+                        Urgent jobs dispatch first
+                      </div>
+                    </div>
+                    <button class="text-link-button" data-page="missions">
+                      All missions →
+                    </button>
+                  </div>
+                  <div class="compact-queue" id="overview-queue"></div>
+                </article>
+                <article class="panel">
+                  <div class="panel-heading">
+                    <div>
+                      <div class="panel-title">Traffic & sensing</div>
+                      <div class="panel-subtitle">Virtual sensor fusion</div>
+                    </div>
+                    <span class="sensor-chip">SIMULATED</span>
+                  </div>
+                  <div class="sensor-summary" id="sensor-summary"></div>
+                  <div class="traffic-summary" id="traffic-summary"></div>
+                </article>
+                <article class="panel">
+                  <div class="panel-heading">
+                    <div>
+                      <div class="panel-title">Latest activity</div>
+                      <div class="panel-subtitle">Fleet event stream</div>
+                    </div>
+                    <button class="text-link-button" data-page="analytics">
+                      Activity log →
+                    </button>
+                  </div>
+                  <div
+                    class="event-list compact-events"
+                    id="overview-events"
+                  ></div>
+                </article>
+              </div>
+            </section>
+          </section>
+
+          <section class="view-page" id="page-live-map" hidden>
+            <div class="page-heading simulation-heading">
+              <div>
+                <div class="eyebrow">
+                  <span class="live-dot"></span> AUTONOMOUS FLEET SIMULATION
+                </div>
+                <h1>Warehouse simulation</h1>
+                <p>
+                  Follow every AMR, route reservation, shipment, rack, and
+                  charge dock in real time.
+                </p>
+              </div>
+              <div class="heading-actions">
+                <button
+                  class="button button-quiet"
+                  id="map-reset-view"
+                  type="button"
+                >
+                  Reset view</button
+                ><button
+                  class="button button-primary"
+                  data-create-mission
+                  type="button"
+                >
+                  <span class="plus">＋</span> New mission
+                </button>
+              </div>
+            </div>
+            <div class="live-workspace">
+              <article class="panel scene-panel">
+                <div class="scene-toolbar">
+                  <div>
+                    <div class="panel-title">
+                      North Hub
+                      <span class="live-badge"><i></i> SIMULATION LIVE</span>
+                    </div>
+                    <div class="panel-subtitle">
+                      Drag to orbit · scroll to zoom · select an AMR to inspect
+                      its mission and sensors
+                    </div>
+                  </div>
+                  <div class="scene-toggles">
+                    <div
+                      class="scene-view-toggle"
+                      role="group"
+                      aria-label="Warehouse view"
+                    >
+                      <button
+                        class="active"
+                        id="view-3d"
+                        type="button"
+                        aria-pressed="true"
+                      >
+                        3D Isometric</button
+                      ><button id="view-2d" type="button" aria-pressed="false">
+                        2D Top-down
+                      </button>
+                    </div>
+                    <label
+                      ><input id="toggle-lidar" type="checkbox" checked />
+                      LiDAR</label
+                    ><label
+                      ><input id="toggle-camera" type="checkbox" checked />
+                      Camera</label
+                    ><label
+                      ><input id="toggle-inventory" type="checkbox" checked />
+                      Rack stock</label
+                    ><button
+                      class="icon-button small-icon"
+                      id="scene-fullscreen"
+                      aria-label="Toggle full screen"
+                    >
+                      ⛶</button
+                    ><button
+                      class="icon-button small-icon"
+                      id="scene-zoom-in"
+                      aria-label="Zoom in"
+                    >
+                      ＋</button
+                    ><button
+                      class="icon-button small-icon"
+                      id="scene-zoom-out"
+                      aria-label="Zoom out"
+                    >
+                      −
+                    </button>
+                  </div>
+                </div>
+                <div class="scene-canvas-wrap" id="scene-canvas-wrap">
+                  <svg
+                    id="warehouse-scene"
+                    viewBox="100 0 1150 690"
+                    role="img"
+                    aria-label="Isometric 3D-style warehouse with racks, AMRs, workers, forklifts, routes, and sensor overlays"
+                  >
+                    <defs>
+                      <linearGradient
+                        id="floor-gradient"
+                        x1="0"
+                        y1="0"
+                        x2="0"
+                        y2="1"
+                      >
+                        <stop offset="0" stop-color="#293732" />
+                        <stop offset="1" stop-color="#19221f" />
+                      </linearGradient>
+                      <linearGradient
+                        id="box-gradient"
+                        x1="0"
+                        y1="0"
+                        x2="0.8"
+                        y2="1"
+                      >
+                        <stop offset="0" stop-color="#e4b776" />
+                        <stop offset="1" stop-color="#ad7542" />
+                      </linearGradient>
+                      <filter
+                        id="scene-shadow"
+                        x="-30%"
+                        y="-30%"
+                        width="160%"
+                        height="170%"
+                      >
+                        <feDropShadow
+                          dx="0"
+                          dy="5"
+                          stdDeviation="4"
+                          flood-color="#000"
+                          flood-opacity=".28"
+                        />
+                      </filter>
+                    </defs>
+                    <rect
+                      x="100"
+                      y="0"
+                      width="1150"
+                      height="690"
+                      fill="#111816"
+                    />
+                    <g id="scene-floor"></g>
+                    <g id="scene-lanes"></g>
+                    <g id="scene-routes"></g>
+                    <g id="scene-racks"></g>
+                    <g id="scene-stations"></g>
+                    <g id="scene-sensors"></g>
+                    <g id="scene-obstacles"></g>
+                    <g id="scene-robots"></g>
+                  </svg>
+                  <div class="scene-overlay">
+                    <span><i class="live-dot"></i> SIMULATION RUNNING</span
+                    ><span id="scene-coordinates">100 × 64 m · 4 AMRs</span>
+                  </div>
+                  <div class="scene-legend">
+                    <span><i class="legend-robot"></i> Robot</span
+                    ><span><i class="legend-route"></i> Route</span
+                    ><span><i class="legend-person">●</i> Worker</span
+                    ><span><i class="legend-vehicle">◆</i> Forklift</span
+                    ><span><i class="legend-box"></i> Storage slot</span>
+                  </div>
+                </div>
+              </article>
+              <aside class="live-rail">
+                <article class="panel">
+                  <div class="panel-heading">
+                    <div>
+                      <div class="panel-title">
+                        Right-of-way queue
+                        <span class="count-pill" id="yield-count">0</span>
+                      </div>
+                      <div class="panel-subtitle">
+                        Priority · ETA · yielding AMR
+                      </div>
+                    </div>
+                  </div>
+                  <div id="right-of-way-list" class="right-of-way-list"></div>
+                </article>
+                <article class="panel">
+                  <div class="panel-heading">
+                    <div>
+                      <div class="panel-title">Selected robot</div>
+                      <div class="panel-subtitle">
+                        Shared position and sensor tracks
+                      </div>
+                    </div>
+                    <select
+                      id="selected-robot"
+                      aria-label="Select robot"
+                    ></select>
+                  </div>
+                  <div
+                    id="selected-robot-panel"
+                    class="selected-robot-panel"
+                  ></div>
+                </article>
+                <article class="panel">
+                  <div class="panel-heading">
+                    <div>
+                      <div class="panel-title">Scenario injection</div>
+                      <div class="panel-subtitle">
+                        Create live traffic conditions
+                      </div>
+                    </div>
+                  </div>
+                  <div class="scenario-buttons">
+                    <button class="scenario-button" data-obstacle="person">
+                      <span class="scenario-symbol person-symbol">●</span
+                      ><span
+                        ><strong>Add worker</strong
+                        ><small>Moving human track</small></span
+                      ><span class="scenario-add">＋</span>
+                    </button>
+                    <button class="scenario-button" data-obstacle="vehicle">
+                      <span class="scenario-symbol vehicle-symbol">◆</span
+                      ><span
+                        ><strong>Add forklift</strong
+                        ><small>Moving vehicle track</small></span
+                      ><span class="scenario-add">＋</span>
+                    </button>
+                  </div>
+                  <div class="scenario-note">
+                    All AMRs share detected obstacles, robot poses, priorities,
+                    and reserved routes.
+                  </div>
+                </article>
+              </aside>
+            </div>
+          </section>
+
+          <section class="view-page" id="page-missions" hidden>
+            <div class="page-heading">
+              <div>
+                <div class="eyebrow">TRANSPORT · STORAGE · DISPATCH</div>
+                <h1>Mission control</h1>
+                <p>
+                  Create warehouse jobs and track every pickup, load, delivery,
+                  and reservation.
+                </p>
+              </div>
+              <div class="heading-actions">
+                <button
+                  class="button button-primary"
+                  data-create-mission
+                  type="button"
+                >
+                  <span class="plus">＋</span> Create mission
+                </button>
+              </div>
+            </div>
+            <section class="metric-grid mission-type-grid">
+              <article class="metric-card mission-kind">
+                <span class="mission-kind-icon inbound-kind">↘</span>
+                <div>
+                  <strong>Putaway</strong
+                  ><small>Receiving dock → rack slot</small>
+                </div>
+              </article>
+              <article class="metric-card mission-kind">
+                <span class="mission-kind-icon replenish-kind">↗</span>
+                <div>
+                  <strong>Line replenishment</strong
+                  ><small>Rack slot → assembly / packing</small>
+                </div>
+              </article>
+              <article class="metric-card mission-kind">
+                <span class="mission-kind-icon dispatch-kind">⇧</span>
+                <div>
+                  <strong>Outbound dispatch</strong
+                  ><small>Rack slot → shipping dock</small>
+                </div>
+              </article>
+              <article class="metric-card mission-kind">
+                <span class="mission-kind-icon transfer-kind">⇄</span>
+                <div>
+                  <strong>Storage transfer</strong
+                  ><small>Rack slot → rack slot</small>
+                </div>
+              </article>
+            </section>
+            <article class="panel mission-board">
+              <div class="panel-heading mission-board-heading">
+                <div>
+                  <div class="panel-title">
+                    All missions
+                    <span class="count-pill" id="all-mission-count">0</span>
+                  </div>
+                  <div class="panel-subtitle">
+                    High priority first · material reservations prevent
+                    duplicate picks
+                  </div>
+                </div>
+                <div class="mission-filters">
+                  <input
+                    id="mission-search"
+                    type="search"
+                    placeholder="Search jobs or material"
+                    aria-label="Search missions"
+                  /><select
+                    id="mission-status-filter"
+                    aria-label="Filter by status"
+                  >
+                    <option value="all">All statuses</option>
+                    <option value="queued">Queued</option>
+                    <option value="assigned">Assigned</option>
+                    <option value="in-progress">In progress</option>
+                    <option value="completed">Completed</option>
+                    <option value="cancelled">Cancelled</option>
+                  </select>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="wide-table">
+                  <thead>
+                    <tr>
+                      <th>MISSION</th>
+                      <th>TYPE</th>
+                      <th>MATERIAL</th>
+                      <th>PICKUP</th>
+                      <th>DELIVERY</th>
+                      <th>ROBOT</th>
+                      <th>PRIORITY</th>
+                      <th>STATUS</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="mission-table-full"></tbody>
+                </table>
+              </div>
+              <div class="board-footnote">
+                <span
+                  ><i class="health-dot"></i> Rack stock and destination
+                  capacity are reserved at dispatch.</span
+                ><span>Cancel is disabled after pickup.</span>
+              </div>
+            </article>
+          </section>
+
+          <section class="view-page" id="page-fleet" hidden>
+            <div class="page-heading">
+              <div>
+                <div class="eyebrow">ROBOT HEALTH · BATTERY · ASSIGNMENTS</div>
+                <h1>Robot fleet</h1>
+                <p>
+                  Every AMR's current task, route ownership, battery estimate,
+                  and simulated sensor health.
+                </p>
+              </div>
+              <button
+                class="button button-quiet"
+                data-page="live-map"
+                type="button"
+              >
+                Open live map ↗
+              </button>
+            </div>
+            <section class="metric-grid">
+              <article class="metric-card">
+                <div class="metric-icon green">◈</div>
+                <div class="metric-value" id="fleet-total">--</div>
+                <div class="metric-label">Connected AMRs</div>
+                <div class="metric-caption">Shared fleet state</div>
+              </article>
+              <article class="metric-card">
+                <div class="metric-icon blue">⇢</div>
+                <div class="metric-value" id="fleet-moving">--</div>
+                <div class="metric-label">Moving / yielding</div>
+                <div class="metric-caption">Traffic aware</div>
+              </article>
+              <article class="metric-card">
+                <div class="metric-icon violet">⌁</div>
+                <div class="metric-value" id="fleet-tracks">--</div>
+                <div class="metric-label">Fused obstacle tracks</div>
+                <div class="metric-caption">Virtual LiDAR + camera</div>
+              </article>
+              <article class="metric-card">
+                <div class="metric-icon amber">ϟ</div>
+                <div class="metric-value" id="fleet-charging">--</div>
+                <div class="metric-label">Charging / low battery</div>
+                <div class="metric-caption">Battery-aware dispatch</div>
+              </article>
+            </section>
+            <div id="fleet-detail-grid" class="fleet-detail-grid"></div>
+          </section>
+
+          <section class="view-page" id="page-analytics" hidden>
+            <div class="page-heading">
+              <div>
+                <div class="eyebrow">SYSTEM PERFORMANCE</div>
+                <h1>Analytics & event log</h1>
+                <p>
+                  Inspect completed work, route efficiency, traffic cooperation,
+                  and simulated sensor detections.
+                </p>
+              </div>
+              <button
+                class="button button-quiet"
+                id="reset-simulation"
+                type="button"
+              >
+                Reset simulation
+              </button>
+            </div>
+            <section class="analytics-grid">
+              <article class="panel analytics-card">
+                <div class="panel-heading">
+                  <div>
+                    <div class="panel-title">Route intelligence</div>
+                    <div class="panel-subtitle">
+                      A* reroutes around predicted conflicts
+                    </div>
+                  </div>
+                </div>
+                <div class="analytics-value" id="analytics-replans">0</div>
+                <div class="analytics-label">early route replans</div>
+                <div class="analytics-meter">
+                  <span id="replan-meter"></span>
+                </div>
+                <div class="analytics-note">
+                  Routes rejoin their original path after the hazard where
+                  possible.
+                </div>
+              </article>
+              <article class="panel analytics-card">
+                <div class="panel-heading">
+                  <div>
+                    <div class="panel-title">Traffic coordination</div>
+                    <div class="panel-subtitle">
+                      Priority + distance to next task stop
+                    </div>
+                  </div>
+                </div>
+                <div class="analytics-value" id="analytics-yields">0</div>
+                <div class="analytics-label">safe yields to passing bays</div>
+                <div class="analytics-meter blue-meter">
+                  <span id="yield-meter"></span>
+                </div>
+                <div class="analytics-note">
+                  Waiting AMRs resume when the conflict corridor clears.
+                </div>
+              </article>
+              <article class="panel analytics-card">
+                <div class="panel-heading">
+                  <div>
+                    <div class="panel-title">Recovery & safety</div>
+                    <div class="panel-subtitle">
+                      Blocked-route recovery actions
+                    </div>
+                  </div>
+                </div>
+                <div class="analytics-value" id="analytics-recoveries">0</div>
+                <div class="analytics-label">deadlock recoveries</div>
+                <div class="analytics-meter amber-meter">
+                  <span id="recovery-meter"></span>
+                </div>
+                <div class="analytics-note">
+                  Virtual simulation only; not a certified safety system.
+                </div>
+              </article>
+            </section>
+            <article class="panel full-event-panel">
+              <div class="panel-heading">
+                <div>
+                  <div class="panel-title">Fleet event log</div>
+                  <div class="panel-subtitle">
+                    Live dispatch, pickups, reroutes, yields, charging, and
+                    delivery events
+                  </div>
+                </div>
+                <span class="activity-live"><i class="live-dot"></i> LIVE</span>
+              </div>
+              <div id="analytics-events" class="analytics-events"></div>
+            </article>
+          </section>
+
+          <footer class="app-footer">
+            <span
+              >INNOVA AMR FLEET CONTROL
+              <span class="footer-divider">·</span> SIMULATION MODE</span
+            ><span
+              >No physical robot connection
+              <span class="footer-divider">·</span> No API key required</span
+            >
+          </footer>
+        </div>
+      </main>
+    </div>
+
+    <dialog class="mission-dialog" id="mission-dialog">
+      <form id="mission-form">
+        <div class="dialog-heading">
+          <div>
+            <h2>Create mission</h2>
+            <p>The nearest eligible AMR is assigned automatically.</p>
+          </div>
+          <button
+            class="icon-button"
+            id="close-dialog"
+            type="button"
+            aria-label="Close dialog"
+          >
+            ×
+          </button>
+        </div>
+        <label for="mission-type">Mission type</label>
+        <select id="mission-type" name="type">
+          <option value="putaway">Putaway · Receiving → rack</option>
+          <option value="replenish">Replenishment · Rack → production</option>
+          <option value="dispatch">Outbound · Rack → shipping</option>
+          <option value="transfer">Storage transfer · Rack → rack</option>
+        </select>
+        <label for="origin">Pickup location</label>
+        <select id="origin" name="origin" required></select>
+        <label for="destination">Delivery location</label>
+        <select id="destination" name="destination" required></select>
+        <div class="form-grid">
+          <div>
+            <label for="quantity">Quantity</label
+            ><input
+              id="quantity"
+              name="quantity"
+              type="number"
+              min="1"
+              max="8"
+              value="1"
+              required
+            />
+          </div>
+          <div>
+            <label for="priority">Priority</label
+            ><select id="priority" name="priority">
+              <option value="1">Low</option>
+              <option value="2" selected>Normal</option>
+              <option value="3">High</option>
+            </select>
+          </div>
+        </div>
+        <div class="dialog-hint" id="inventory-hint">
+          Mission dispatch checks stock, open capacity, route conflicts, and
+          estimated battery before movement.
+        </div>
+        <div class="dialog-actions">
+          <button class="button button-quiet" id="cancel-dialog" type="button">
+            Cancel</button
+          ><button class="button button-primary" type="submit">
+            Dispatch mission <span>→</span>
+          </button>
+        </div>
+        <div class="form-error" id="form-error" role="alert"></div>
+      </form>
+    </dialog>
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  </body>
+</html>
